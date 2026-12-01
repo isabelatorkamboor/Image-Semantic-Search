@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search New Yorker magazine covers by visual theme, concept, and idea.">
+  <title>The New Yorker Cover Archive — Semantic Search</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">AN EXPERIMENT IN VISUAL DISCOVERY</p>
+    <h1>The New Yorker<br><em>Cover Archive</em></h1>
+    <p class="intro">Search illustrations by the ideas they evoke — not just the words attached to them.</p>
+  </header>
+
+  <main>
+    <section class="search-panel" aria-labelledby="search-heading">
+      <h2 id="search-heading">What are you looking for?</h2>
+      <form id="search-form">
+        <label class="sr-only" for="search-input">Search covers by concept or theme</label>
+        <input id="search-input" name="query" type="search" placeholder="Try “political power,” “isolation,” or “climate anxiety”" autocomplete="off" required>
+        <button type="submit" id="search-button">Search covers <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="suggestions" aria-label="Example searches">
+        <span>Explore:</span>
+        <button type="button" class="suggestion" data-query="power and authority">Power &amp; authority</button>
+        <button type="button" class="suggestion" data-query="loneliness in a crowded city">Urban loneliness</button>
+        <button type="button" class="suggestion" data-query="climate change and the environment">Climate</button>
+        <button type="button" class="suggestion" data-query="technology watching or tracking people">Surveillance</button>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="results-header">
+        <h2 id="results-heading">Cover results</h2>
+        <p id="result-count">Add cover records and configure the backend to begin.</p>
+      </div>
+      <p id="search-status" class="status" aria-live="polite">Search results will appear here.</p>
+      <div id="results" class="cover-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>A prototype for exploring visual themes across magazine covers. Confirm image rights and metadata before publishing.</p>
+  </footer>
+</body>
+</html>
